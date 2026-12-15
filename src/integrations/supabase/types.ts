@@ -24,6 +24,7 @@ export type Database = {
           status: string | null
           turno: string | null
         }
+        ComputedFields: never
         Insert: {
           data: string
           horario_fim?: string | null
@@ -68,6 +69,7 @@ export type Database = {
           label: string | null
           multiplicador: number | null
         }
+        ComputedFields: never
         Insert: {
           ativo?: boolean | null
           descricao?: string | null
@@ -109,6 +111,7 @@ export type Database = {
           tipo: string | null
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           aceitou_termos?: boolean | null
           ativo?: boolean | null
@@ -164,6 +167,7 @@ export type Database = {
           updated_at: string | null
           valor: string | null
         }
+        ComputedFields: never
         Insert: {
           categoria?: string | null
           chave: string
@@ -195,6 +199,7 @@ export type Database = {
           nome: string | null
           nome_exibicao: string | null
         }
+        ComputedFields: never
         Insert: {
           aprovado?: boolean | null
           autor?: string | null
@@ -227,6 +232,7 @@ export type Database = {
           id: number
           nome: string
         }
+        ComputedFields: never
         Insert: {
           codigo: number
           id?: number
@@ -248,6 +254,7 @@ export type Database = {
           valor_dinheiro: number | null
           valor_pix: number | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           data: string
@@ -282,6 +289,7 @@ export type Database = {
           turno: string | null
           ultimo_acesso: string | null
         }
+        ComputedFields: never
         Insert: {
           ativo?: boolean | null
           created_at?: string | null
@@ -326,6 +334,7 @@ export type Database = {
           subtotal: number | null
           tipo: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           id?: number
@@ -380,6 +389,7 @@ export type Database = {
           descricao: string | null
           id: number
         }
+        ComputedFields: never
         Insert: {
           ativo?: number | null
           data_fim?: string | null
@@ -407,6 +417,7 @@ export type Database = {
           responsavel: string | null
           status_pagamento: string | null
         }
+        ComputedFields: never
         Insert: {
           dia_semana?: string | null
           horario?: string | null
@@ -439,6 +450,7 @@ export type Database = {
           observacao: string | null
           tipo: string | null
         }
+        ComputedFields: never
         Insert: {
           alerta?: boolean | null
           cliente_id?: number | null
@@ -483,6 +495,7 @@ export type Database = {
           tipo: string | null
           valor: number
         }
+        ComputedFields: never
         Insert: {
           codigo_pix?: string | null
           comprovante_path?: string | null
@@ -535,6 +548,7 @@ export type Database = {
           id: number
           palavra: string
         }
+        ComputedFields: never
         Insert: {
           id?: number
           palavra: string
@@ -558,6 +572,7 @@ export type Database = {
           quantidade_estoque: number | null
           tipo: string | null
         }
+        ComputedFields: never
         Insert: {
           ativo?: boolean | null
           created_at?: string | null
@@ -614,6 +629,7 @@ export type Database = {
           valor_sinal: number | null
           valor_total: number | null
         }
+        ComputedFields: never
         Insert: {
           atendente_id?: string | null
           bloco_id?: number | null
@@ -723,6 +739,7 @@ export type Database = {
           id: number
           turno_id: number | null
         }
+        ComputedFields: never
         Insert: {
           ativo?: boolean | null
           bloco_id?: number | null
@@ -781,6 +798,7 @@ export type Database = {
           preco_hora: number | null
           valor_hora: number | null
         }
+        ComputedFields: never
         Insert: {
           ativo?: boolean | null
           hora_fim?: string | null
@@ -820,11 +838,15 @@ export type Database = {
           valor_sinal: number | null
           valor_total: number | null
         }
+        ComputedFields: never
         Relationships: []
       }
     }
     Functions: {
-      cancelar_reservas_pix_expiradas: { Args: never; Returns: undefined }
+      cancelar_reservas_pix_expiradas: {
+        Args: Record<PropertyKey, never>
+        Returns: undefined
+      }
       devolver_estoque_aluguel: {
         Args: { p_reserva_id: number }
         Returns: undefined
