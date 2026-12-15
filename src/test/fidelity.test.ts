@@ -11,4 +11,7 @@ describe("fidelidade com excedentes", () => {
   it("completa o cartão exatamente aos 10 jogos", () => {
     expect(getFidelityState(10)).toEqual({ ready: true, filled: 10, surplus: 0 });
   });
+  it("mostra apenas as duas bolinhas no próximo cartão após consumir dez", () => {
+    expect(getFidelityState(12 - 10)).toEqual({ ready: false, filled: 2, surplus: 0 });
+  });
 });

@@ -20,6 +20,7 @@ import { useToast } from "@/hooks/use-toast";
 import { Switch } from "@/components/ui/switch";
 import { Textarea } from "@/components/ui/textarea";
 import { cn } from "@/lib/utils";
+import { getFidelityState } from "@/lib/fidelity";
 import { jsPDF } from "jspdf";
 import { supabase } from "@/integrations/supabase/client";
 
@@ -915,8 +916,7 @@ function AdminDashboard() {
                         v.nome?.toLowerCase().includes(filtroClienteVip.toLowerCase()) ||
                         v.telefone?.includes(filtroClienteVip)
                       ).map((vip: any, i) => {
-                        const progressoFidelidade = Math.min(vip.reservas_concluidas || 0, 10);
-                        const ganhouGratuidade = vip.reservas_concluidas >= 10;
+                        const { filled: progressoFidelidade, ready: ganhouGratuidade } = getFidelityState(vip.reservas_concluidas || 0);
                         return (
                           <TableRow key={i} className="border-white/5 hover:bg-white/[0.02]">
                             <TableCell className="font-black italic uppercase text-[#22c55e]">{vip.nome}</TableCell>
@@ -968,8 +968,7 @@ function AdminDashboard() {
                         (r: any) => r.clientes?.nome?.toLowerCase() === c.nome?.toLowerCase()
                       );
                       const total = Number(c.reservas_concluidas || 0);
-                      const progresso = Math.min(total, 10);
-                      const temPremio = total >= 10;
+                      const { filled: progresso, ready: temPremio, surplus: excedente } = getFidelityState(total);
 
                       const horariosContagem: Record<string, number> = {};
                       reservasCliente.forEach((r: any) => {
@@ -1041,7 +1040,16 @@ function AdminDashboard() {
                                 {temPremio ? "★ 10/10" : `${progresso}/10`}
                               </p>
                             </div>
-                            {total > 10 && <p className="text-xs font-bold text-primary">+{total - 10} bolinhas excedentes</p>}
+                            <div className="flex gap-1.5" aria-label={`${progresso} de 10 bolinhas preenchidas`}>
+                              {Array.from({ length: 10 }, (_, i) => (
+                                <span key={i} className={cn("h-4 w-4 rounded-full border-2", i < progresso ? "bg-primary border-primary" : "border-muted-foreground/40")} />
+                              ))}
+                            </div>
+                            {temPremio && <p className="text-xs font-bold text-primary">Cartão completo — jogo grátis disponível</p>}
+                            {excedente > 0 && c.fidelidade_preservar_excedente && (
+                              <p className="text-xs font-bold text-muted-foreground">Após resgatar este cartão: {excedente} bolinhas para o próximo.</p>
+                            )}
+                            {excedente > 0 && !c.fidelidade_preservar_excedente && <p className="text-xs font-bold text-primary">+{excedente} bolinhas excedentes</p>}
                             <div className="w-full bg-black/40 h-2 rounded-full border border-white/5 overflow-hidden">
                               <div className={`h-full transition-all ${temPremio ? "bg-yellow-500" : "bg-[#22c55e]"}`} style={{ width: `${temPremio ? 100 : progresso * 10}%` }} />
                             </div>
