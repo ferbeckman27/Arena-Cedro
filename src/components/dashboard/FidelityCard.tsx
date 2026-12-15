@@ -1,10 +1,11 @@
 import { CircleCheck, Circle, Volleyball } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
+import { getFidelityState } from "@/lib/fidelity";
 
 export const FidelityCard = ({ count }: { count: number }) => {
   const totalSlots = 10;
-  const ganhouBonus = count >= 10;
+  const { ready: ganhouBonus, filled, surplus } = getFidelityState(count);
   
   return (
     <div className="p-8 rounded-[2.5rem] border border-[#22c55e]/20 bg-gradient-to-br from-[#111614] to-black backdrop-blur-sm shadow-2xl relative overflow-hidden group">
@@ -24,7 +25,7 @@ export const FidelityCard = ({ count }: { count: number }) => {
           </p>
         </div>
         <Badge className="bg-[#22c55e] text-black font-black px-3 py-1 rounded-full">
-          {count}/10
+          {filled}/10
         </Badge>
       </div>
       
@@ -52,8 +53,9 @@ export const FidelityCard = ({ count }: { count: number }) => {
         <div className="mt-8 p-4 bg-[#22c55e] rounded-2xl text-center animate-bounce shadow-xl shadow-[#22c55e]/20">
           <p className="text-black font-black text-sm uppercase italic">🎉 PARABÉNS! O PRÓXIMO JOGO É GRÁTIS!</p>
           <p className="text-black/70 text-[9px] font-bold uppercase mt-1">
-            Resgate disponível: Seg a Sex (08h às 17h). O contador será resetado após o uso.
+            Resgate disponível no horário diurno. Saldo atualizado após o uso.
           </p>
+          {surplus > 0 && <p className="text-primary-foreground text-xs font-bold mt-2">+{surplus} bolinhas excedentes</p>}
         </div>
       ) : (
         <div className="mt-6 flex items-center justify-center gap-2 text-gray-500">

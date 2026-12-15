@@ -48,6 +48,7 @@ import {
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { useToast } from "@/hooks/use-toast";
 import { cn } from "@/lib/utils";
+import { getFidelityState } from "@/lib/fidelity";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Table, TableHeader, TableRow, TableHead, TableBody, TableCell } from "@/components/ui/table";
 import { supabase } from "@/integrations/supabase/client";
@@ -979,7 +980,7 @@ const AtendenteDashboard = () => {
           })
           .eq("id", id);
 
-        toast({ title: "⚽ Cortesia Aplicada", description: "Cartão fidelidade resgatado. Contador zerado." });
+        toast({ title: "⚽ Cortesia Aplicada", description: "Cartão fidelidade resgatado. Saldo atualizado." });
         setLiquidarValorCustom("");
         limparPixFinanceiro();
         carregarReservasFinancas();
@@ -2573,8 +2574,7 @@ const AtendenteDashboard = () => {
                   .filter((c) => c.nome.toLowerCase().includes(filtroNome.toLowerCase()))
                   .map((c: any) => {
                     const total = Number(c.reservas_concluidas || 0);
-                    const progresso = total % 10;
-                    const temPremio = total > 0 && total % 10 === 0;
+                    const { filled: progresso, ready: temPremio, surplus: excedente } = getFidelityState(total);
                     const reservasCliente = listaReservas.filter(
                       (r) => r.clientes?.nome?.toLowerCase() === c.nome.toLowerCase(),
                     );
@@ -2650,6 +2650,11 @@ const AtendenteDashboard = () => {
                           {temPremio && (
                             <p className="text-[8px] text-yellow-500 font-black uppercase text-center">
                               Próximo jogo é cortesia!
+                            </p>
+                          )}
+                          {excedente > 0 && (
+                            <p className="text-xs font-bold text-primary text-center">
+                              +{excedente} bolinhas excedentes
                             </p>
                           )}
                         </div>

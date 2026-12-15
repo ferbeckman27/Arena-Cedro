@@ -915,8 +915,8 @@ function AdminDashboard() {
                         v.nome?.toLowerCase().includes(filtroClienteVip.toLowerCase()) ||
                         v.telefone?.includes(filtroClienteVip)
                       ).map((vip: any, i) => {
-                        const progressoFidelidade = (vip.reservas_concluidas || 0) % 10;
-                        const ganhouGratuidade = vip.reservas_concluidas > 0 && vip.reservas_concluidas % 10 === 0;
+                        const progressoFidelidade = Math.min(vip.reservas_concluidas || 0, 10);
+                        const ganhouGratuidade = vip.reservas_concluidas >= 10;
                         return (
                           <TableRow key={i} className="border-white/5 hover:bg-white/[0.02]">
                             <TableCell className="font-black italic uppercase text-[#22c55e]">{vip.nome}</TableCell>
@@ -968,8 +968,8 @@ function AdminDashboard() {
                         (r: any) => r.clientes?.nome?.toLowerCase() === c.nome?.toLowerCase()
                       );
                       const total = Number(c.reservas_concluidas || 0);
-                      const progresso = total % 10;
-                      const temPremio = total > 0 && total % 10 === 0;
+                      const progresso = Math.min(total, 10);
+                      const temPremio = total >= 10;
 
                       const horariosContagem: Record<string, number> = {};
                       reservasCliente.forEach((r: any) => {
@@ -1041,6 +1041,7 @@ function AdminDashboard() {
                                 {temPremio ? "★ 10/10" : `${progresso}/10`}
                               </p>
                             </div>
+                            {total > 10 && <p className="text-xs font-bold text-primary">+{total - 10} bolinhas excedentes</p>}
                             <div className="w-full bg-black/40 h-2 rounded-full border border-white/5 overflow-hidden">
                               <div className={`h-full transition-all ${temPremio ? "bg-yellow-500" : "bg-[#22c55e]"}`} style={{ width: `${temPremio ? 100 : progresso * 10}%` }} />
                             </div>

@@ -511,7 +511,7 @@ const ClienteDashboard = () => {
         <div className="mb-12">
           <FidelityCard count={progressoFidelidade} />
           {/* Mensagem de jogo grátis ao completar 10 */}
-          {progressoFidelidade > 0 && progressoFidelidade % 10 === 0 && (
+          {progressoFidelidade >= 10 && (
             <Dialog>
               <DialogTrigger asChild>
                 <div className="mt-4 bg-yellow-500/10 border-2 border-yellow-500/40 rounded-[2rem] p-6 text-center cursor-pointer hover:border-yellow-500/80 transition-all animate-pulse">
@@ -705,11 +705,12 @@ const ClienteDashboard = () => {
               <Badge className="bg-[#22c55e] text-black font-black mt-4 px-4 py-1 rounded-full uppercase italic">{userData.isVip ? "Membro Ouro" : "Cliente Arena"}</Badge>
               <div className="mt-4 text-center">
                 <p className="text-[10px] font-black uppercase text-gray-500">Fidelidade</p>
-                <p className="text-2xl font-black text-[#22c55e]">{progressoFidelidade}/10</p>
+                <p className="text-2xl font-black text-[#22c55e]">{Math.min(progressoFidelidade, 10)}/10</p>
+                {progressoFidelidade > 10 && <p className="text-xs font-bold text-primary">+{progressoFidelidade - 10} bolinhas excedentes</p>}
                 <div className="w-full bg-white/5 h-2 rounded-full mt-2 overflow-hidden">
-                  <div className="h-full bg-[#22c55e] transition-all" style={{ width: `${(progressoFidelidade % 10) * 10}%` }} />
+                  <div className="h-full bg-[#22c55e] transition-all" style={{ width: `${Math.min(progressoFidelidade, 10) * 10}%` }} />
                 </div>
-                {progressoFidelidade > 0 && progressoFidelidade % 10 === 0 && (
+                {progressoFidelidade >= 10 && (
                   <p className="text-yellow-500 text-[9px] font-black mt-1 animate-pulse">🎉 PARABÉNS! VOCÊ TEM UM JOGO GRÁTIS! Resgate na aba Agenda (horário diurno).</p>
                 )}
                 <p className="text-[8px] text-gray-600 font-bold mt-1 uppercase">Fidelidade conta apenas com pagamento completo</p>

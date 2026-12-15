@@ -96,6 +96,7 @@ export type Database = {
           created_at: string | null
           dia_fixo: string | null
           email: string | null
+          fidelidade_preservar_excedente: boolean
           forma_pagamento: string | null
           horario_fixo: string | null
           id: number
@@ -119,6 +120,7 @@ export type Database = {
           created_at?: string | null
           dia_fixo?: string | null
           email?: string | null
+          fidelidade_preservar_excedente?: boolean
           forma_pagamento?: string | null
           horario_fixo?: string | null
           id?: number
@@ -141,6 +143,7 @@ export type Database = {
           created_at?: string | null
           dia_fixo?: string | null
           email?: string | null
+          fidelidade_preservar_excedente?: boolean
           forma_pagamento?: string | null
           horario_fixo?: string | null
           id?: number

@@ -8,6 +8,13 @@
       "when": 1794928328724,
       "tag": "0000_restrict_staff_tables",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1797362165464,
+      "tag": "0001_preservar_excedente_fidelidade_por_cliente",
+      "breakpoints": true
     }
   ]
 }
